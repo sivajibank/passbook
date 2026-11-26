@@ -676,6 +676,7 @@ function vHome(D) {
     + '</div>'
     + (D.cash ? '<div class="sec">' + T('cashSec') + '</div>' + cashCard(D) : '')
     + goalsCard(D)
+    + omCard(D)
     + '<div class="sec">' + T('loanBook') + '</div><div class="tiles">'
     + tile(2, 'peacock', 'book', T('outstanding'), cnt(F.prin || 0, 's'), T('pledgesN', { n: (F.n || 0).toLocaleString('en-IN') }))
     + tile(3, 'kumkum', 'alert', T('od90'), cnt(F.od || 0, 'n'), short(F.odPrin), D.pl ? "SUB.follow='od';go('follow')" : '', F.n ? (F.od || 0) / F.n * 100 : 0)
@@ -804,6 +805,19 @@ function walkCard(D) {
     + (WK.bl ? '<div class="k" style="grid-column:1/-1"><div class="l">' + T('wnBl') + '</div><div class="v red">' + WK.bl + '</div></div>' : '')
     + '</div>' + spark + '<div class="m">' + T('wnBusy', { h: hh(bi) }) + '</div>';
   if ((WK.last || []).length) h += '<div class="m" style="margin-top:8px;font-weight:700">' + T('wnLast') + '</div>' + WK.last.map(r => '<div class="row"><div>' + esc(r[0]) + (r[1] ? ' · ' + esc(r[1]) : '') + '</div><span class="m">' + esc(T('wnK_' + r[2]) || r[2]) + '</span></div>').join('');
+  return h + '</div>';
+}
+// ── own money (the owner's personal money lent through the shop — reference only) ──
+function omCard(D) {
+  const O = D.om; if (!O || !O.pots || !O.pots.length) return '';
+  const ta = LANG === 'ta', t = (e, m) => ta ? m : e;
+  const R = O.risk || { n: 0, amt: 0, list: [] };
+  let h = '<div class="sec">💰 ' + t('My own money', 'என் சொந்த பணம்') + '</div><div class="card"><div class="h"><span>' + t('In jewels now', 'இப்போது நகைகளில்') + '</span><span>' + t('for my reference only', 'என் குறிப்புக்கு மட்டும்') + '</span></div>'
+    + '<div class="grid"><div class="k"><div class="l">' + t('In jewels', 'நகைகளில்') + '</div><div class="v">' + short(O.out) + '</div><div class="n">' + O.n + ' ' + t(O.n === 1 ? 'bill' : 'bills', 'பில்கள்') + '</div></div>'
+    + '<div class="k"><div class="l">' + t('Free to lend', 'கொடுக்க உள்ளது') + '</div><div class="v' + (O.free < 0 ? ' red' : ' green') + '">' + short(O.free) + '</div></div></div>';
+  if (R.n) h += '<div class="warn" style="background:var(--t-kumkum);color:var(--r)">⚠️ ' + R.n + ' ' + t(R.n === 1 ? 'bill' : 'bills', 'பில்கள்') + ' — ' + t('no payment for 90+ days', '90+ நாட்களாக செலுத்தம் இல்லை') + ' · <b>' + short(R.amt) + '</b></div>'
+    + (R.list || []).map(r => '<div class="row' + (D.pl ? ' tap" onclick="openBill(\'' + U(r[0]) + '\')' : '') + '"><div><b style="font-weight:800">' + esc(r[0]) + '</b>' + (r[1] ? ' · ' + esc(r[1]) : '') + '<div class="m">' + r[2] + ' ' + t('days', 'நாள்') + ' · ' + esc(r[4]) + '</div></div><div class="red" style="font-weight:700">' + inr(r[3]) + '</div></div>').join('');
+  h += O.pots.map(p => '<div class="row"><div>' + esc(p[0]) + '<div class="m">' + p[2] + ' ' + t(p[2] === 1 ? 'bill' : 'bills', 'பில்கள்') + ' · ' + t('free', 'மீதம்') + ' ' + inr(p[3]) + '</div></div><div style="font-weight:700">' + inr(p[1]) + '</div></div>').join('');
   return h + '</div>';
 }
 function collCard(D) {
