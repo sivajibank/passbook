@@ -123,6 +123,7 @@ button{font-family:inherit}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .k{background:var(--t-peacock);border-radius:15px;padding:12px;border:0}
 .grid .k:nth-child(4n+2){background:var(--t-leaf)}.grid .k:nth-child(4n+3){background:var(--t-turmeric)}.grid .k:nth-child(4n+4){background:var(--t-kumkum)}
+.grid .k.kneg{background:var(--t-kumkum)}
 .k .l{font-size:12.5px;color:var(--muted);font-weight:600}.k .v{font-size:21px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
 .k .n{font-size:12px;color:var(--muted);margin-top:1px}
 .red{color:var(--r)}.green{color:var(--g)}.amber{color:var(--a)}
@@ -152,6 +153,9 @@ html[data-theme=dark] .tL{color:#AFB9F5}
 .seg button.on{background:var(--peacock);color:#FFF6DD;border-color:var(--peacock)}
 #q{width:100%;font:inherit;font-size:16px;padding:12px 14px;background:var(--inbg);color:var(--ink);border:2px solid var(--line);border-radius:15px;outline:none}
 #q:focus{border-color:var(--peacock);box-shadow:0 0 0 4px rgba(15,76,92,.15)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tmon td,.tmon th{white-space:nowrap}
+.tmon td:first-child,.tmon th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
 table{width:100%;border-collapse:collapse;font-size:13.5px}th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}td{padding:9px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td.r,th.r{text-align:right}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px}.kv span{color:var(--muted)}.kv b{text-align:right;font-variant-numeric:tabular-nums}
 .pct{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
@@ -184,8 +188,10 @@ body.rep .wrap,body.rep .tabs{display:none!important}body.rep #report{display:bl
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.tabs,.tb,.foot,.sheet,#gate,.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid}html[data-theme=dark] body{background:#fff}}
 /* v313 · comparisons, goals, cash, what-if, health, heatmap, call back, opens */
+.warn.olddy{background:#FFF1D6;color:#7A4A00;border:1px solid #F2C46A;font-weight:600}
 .cmp{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.cmp span{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:rgba(255,255,255,.2);white-space:nowrap}
+.cmp span{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:rgba(255,255,255,.2);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:340px){.cmp span{white-space:normal}}
 .goals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .goal{display:flex;align-items:center;gap:10px;min-width:0}
 .ring{position:relative;flex:0 0 74px;width:74px;height:74px}
@@ -356,7 +362,8 @@ const W = {
   stale: ['The shop app may be closed. Open it on the shop computer, then tap Refresh.', 'கடை மென்பொருள் மூடியிருக்கலாம். கடை கணினியில் திறந்து, புதுப்பி-ஐ தட்டவும்.'],
   justnow: ['just now', 'இப்போது'], minago: ['{n} min ago', '{n} நிமி. முன்'], hago: ['{n} h ago', '{n} மணி முன்'],
   tHome: ['Home', 'முகப்பு'], tSearch: ['Search', 'தேடல்'], tFollow: ['Follow-up', 'நினைவூட்டல்'], tGold: ['Gold', 'தங்கம்'], tReports: ['Reports', 'அறிக்கை'], tStaff: ['Staff', 'பணியாளர்'],
-  today: ['Today', 'இன்று'], loansGiven: ['Loans given', 'கொடுத்த கடன்'], received: ['Money received', 'வரவு'], incomeToday: ['Income today', 'இன்றைய வருமானம்'], thisMonth: ['This month', 'இந்த மாதம்'],
+  today: ['Today', 'இன்று'], onDay: ['On {d}', '{d} அன்று'], incomeOn: ['Income on {d}', '{d} வருமானம்'],
+  oldDay: ['These are the figures for {d}. The shop app has not sent today\'s figures yet — open it on the shop computer, then tap Refresh.', 'இவை {d} அன்றைய கணக்குகள். கடை மென்பொருள் இன்றைய கணக்கை இன்னும் அனுப்பவில்லை — கடை கணினியில் திறந்து, புதுப்பி-ஐ தட்டவும்.'], loansGiven: ['Loans given', 'கொடுத்த கடன்'], received: ['Money received', 'வரவு'], incomeToday: ['Income today', 'இன்றைய வருமானம்'], thisMonth: ['This month', 'இந்த மாதம்'],
   pledgesN: ['{n} pledges', '{n} அடகு'], paymentsN: ['{n} payments · {r} redeemed', '{n} வரவு · {r} மீட்பு'], intCharges: ['interest + charges', 'வட்டி + கட்டணம்'], vsLast: ['{p}% vs last month', 'கடந்த மாதத்துடன் {p}%'],
   last7: ['Income — last 7 days', 'வருமானம் — கடந்த 7 நாள்'], loanBook: ['Loan book', 'கடன் கணக்கு'], active: ['Active pledges', 'நடப்பு அடகு'], gGold: ['{n} g gold', '{n} கி தங்கம்'],
   outstanding: ['Outstanding', 'நிலுவை'], principal: ['principal', 'அசல்'], od90: ['Overdue 90+ days', '90+ நாள் தாமதம்'], due7: ['Due in 7 days', '7 நாளில் கெடு'],
@@ -424,8 +431,11 @@ function setLang(l) { LANG = l; try { localStorage.setItem('ov_lang', l); } catc
 function b64uDec(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
 function b64uEnc(u) { let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-const inr = (n) => '₹' + Math.round(+n || 0).toLocaleString('en-IN');
-const short = (n) => { n = +n || 0; if (Math.abs(n) >= 1e7) return '₹' + (n / 1e7).toFixed(2) + ' Cr'; if (Math.abs(n) >= 1e5) return '₹' + (n / 1e5).toFixed(2) + ' L'; return inr(n); };
+const inr = (n) => { const v = Math.round(+n || 0); return (v < 0 ? '−₹' : '₹') + Math.abs(v).toLocaleString('en-IN'); };
+const short = (n) => { n = +n || 0; const s = n < 0 ? '−₹' : '₹', a = Math.abs(n); if (a >= 1e7) return s + (a / 1e7).toFixed(2) + ' Cr'; if (a >= 1e5) return s + (a / 1e5).toFixed(2) + ' L'; return inr(n); };
+const localIso = () => { const x = new Date(); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const oldDay = (D) => !!(D && D.d && D.d < localIso());   // the figures were made on an earlier day
+const dayName = (s) => { try { return new Date(s + 'T00:00:00').toLocaleDateString(LANG === 'ta' ? 'ta-IN' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return dmy(s); } };
 const dmy = (s) => s ? String(s).split('-').reverse().join('/') : '—';
 function ago(ts) { const m = Math.round((Date.now() - ts) / 60000); if (m < 1) return T('justnow'); if (m < 60) return T('minago', { n: m }); const h = Math.round(m / 60); if (h < 24) return T('hago', { n: h }); return new Date(ts).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
 function U(x) { return encodeURIComponent(String(x)).replace(/'/g, '%27'); }
@@ -635,7 +645,8 @@ function draw() {
   const hero = document.getElementById('hero');
   hero.innerHTML = TAB === 'home' ? heroHome(D) : '<h1>' + T(names[TAB]) + '</h1>';
   let h = '';
-  if (!D.__off && Date.now() - D.ts > 45 * 60000) h += '<div class="warn">⏸ ' + T('stale') + ' <button class="linkb" onclick="load(true)">' + T('refresh') + '</button></div>';
+  if (oldDay(D)) h += '<div class="warn olddy" role="status">📅 ' + T('oldDay', { d: dayName(D.d) }) + ' <button class="linkb" onclick="load(true)">' + T('refresh') + '</button></div>';
+  else if (!D.__off && Date.now() - D.ts > 45 * 60000) h += '<div class="warn">⏸ ' + T('stale') + ' <button class="linkb" onclick="load(true)">' + T('refresh') + '</button></div>';
   if (D.lvl && D.lvl !== 'full') h += '<div class="warn" style="background:#EEF3F8;color:#3A5A7A">' + T('level', { l: T('lvl' + D.lvl) }) + '</div>';
   h += ({ home: vHome, search: vSearch, follow: vFollow, gold: vGold, banks: vBanks, reports: vReports, staff: vStaff, clients: vClients })[TAB](D);
   const view = document.getElementById('view');
@@ -662,7 +673,7 @@ function txRow(r) { return '<div class="row"><div><span class="tag t' + r[0] + '
 function heroHome(D) {
   const Td = D.today || {}, M = D.month || {};
   const mPct = M.prev ? Math.round((M.inc - M.prev) / M.prev * 100) : null;
-  return '<div class="hin"><div class="hleft"><div class="hl">' + T('incomeToday') + '</div><div class="hv">' + cnt(Td.inc || 0, 'inr') + '</div></div>'
+  return '<div class="hin"><div class="hleft"><div class="hl">' + (oldDay(D) ? T('incomeOn', { d: dayName(D.d) }) : T('incomeToday')) + '</div><div class="hv">' + cnt(Td.inc || 0, 'inr') + '</div></div>'
     + spark((D.s7 || []).map(x => x[1])) + '</div>'
     + '<div class="hs"><span>' + T('thisMonth') + ' ' + short(M.inc) + '</span>' + (mPct == null ? '' : '<span class="chip ' + (mPct >= 0 ? 'up' : 'down') + '">' + (mPct >= 0 ? '▲ ' : '▼ ') + T('vsLast', { p: Math.abs(mPct) }) + '</span>') + '</div>';
 }
@@ -670,7 +681,7 @@ function vHome(D) {
   const Td = D.today || {}, M = D.month || {}, F = D.pf || {};
   const mPct = M.prev ? Math.round((M.inc - M.prev) / M.prev * 100) : null;
   const G = D.gold || {};
-  let h = '<div class="sec">' + T('today') + '</div><div class="tiles">'
+  let h = '<div class="sec">' + (oldDay(D) ? T('onDay', { d: dayName(D.d) }) : T('today')) + '</div><div class="tiles">'
     + tile(0, 'turmeric', 'ring', T('loansGiven'), cnt(Td.aL || 0, 's'), T('pledgesN', { n: Td.nL || 0 }) + cmpHtml(D, Td.aL || 0, 2))
     + tile(1, 'leaf', 'cash', T('received'), cnt(Td.aP || 0, 's'), T('paymentsN', { n: Td.nP || 0, r: Td.nR || 0 }) + cmpHtml(D, Td.aP || 0, 7))
     + '</div>'
@@ -763,7 +774,7 @@ function vFollow(D) {
   const L1 = P.filter(p => p[12] === t), L2 = P.filter(p => p[12] > t && p[12] <= in7).sort((a, b) => a[12] < b[12] ? -1 : 1), L3 = P.filter(p => p[11] > 90).sort((a, b) => b[11] - a[11]);
   const s = SUB.follow, list = s === 'today' ? L1 : s === 'week' ? L2 : L3;
   const sb = (k, label, n) => '<button class="' + (s === k ? 'on' : '') + '" onclick="SUB.follow=\'' + k + '\';draw()">' + label + (n != null ? ' (' + n + ')' : '') + '</button>';
-  let h = '<div class="card"><div class="seg">' + sb('today', T('dueToday'), L1.length) + sb('week', T('dueWeek'), L2.length) + sb('od', T('overdue'), L3.length)
+  let h = '<div class="card"><div class="seg segw">' + sb('today', T('dueToday'), L1.length) + sb('week', T('dueWeek'), L2.length) + sb('od', T('overdue'), L3.length)
     + (D.auc ? sb('auc', T('tAuc'), D.auc.n) : '') + (D.emi && D.emi.n ? sb('emi', T('tEmi'), (D.emi.missed || []).length + (D.emi.due || []).length) : '') + ((D.bday || []).length ? sb('bday', '🎂 ' + T('bdayT'), D.bday.length) : '') + (D.cb ? sb('back', '📞 ' + T('cbT'), D.cbN || 0) : '') + '</div>';
   if (s === 'back') return h + vBack(D) + '</div>';
   if (s === 'auc') return h + vAuc(D) + '</div>';
@@ -814,7 +825,7 @@ function omCard(D) {
   const R = O.risk || { n: 0, amt: 0, list: [] };
   let h = '<div class="sec">💰 ' + t('My own money', 'என் சொந்த பணம்') + '</div><div class="card"><div class="h"><span>' + t('In jewels now', 'இப்போது நகைகளில்') + '</span><span>' + t('for my reference only', 'என் குறிப்புக்கு மட்டும்') + '</span></div>'
     + '<div class="grid"><div class="k"><div class="l">' + t('In jewels', 'நகைகளில்') + '</div><div class="v">' + short(O.out) + '</div><div class="n">' + O.n + ' ' + t(O.n === 1 ? 'bill' : 'bills', 'பில்கள்') + '</div></div>'
-    + '<div class="k"><div class="l">' + t('Free to lend', 'கொடுக்க உள்ளது') + '</div><div class="v' + (O.free < 0 ? ' red' : ' green') + '">' + short(O.free) + '</div></div></div>';
+    + '<div class="k' + (O.free < 0 ? ' kneg' : '') + '"><div class="l">' + t('Free to lend', 'கொடுக்க உள்ளது') + '</div><div class="v' + (O.free < 0 ? ' red' : ' green') + '">' + short(O.free) + '</div></div></div>';
   if (R.n) h += '<div class="warn" style="background:var(--t-kumkum);color:var(--r)">⚠️ ' + R.n + ' ' + t(R.n === 1 ? 'bill' : 'bills', 'பில்கள்') + ' — ' + t('no payment for 90+ days', '90+ நாட்களாக செலுத்தம் இல்லை') + ' · <b>' + short(R.amt) + '</b></div>'
     + (R.list || []).map(r => '<div class="row' + (D.pl ? ' tap" onclick="openBill(\'' + U(r[0]) + '\')' : '') + '"><div><b style="font-weight:800">' + esc(r[0]) + '</b>' + (r[1] ? ' · ' + esc(r[1]) : '') + '<div class="m">' + r[2] + ' ' + t('days', 'நாள்') + ' · ' + esc(r[4]) + '</div></div><div class="red" style="font-weight:700">' + inr(r[3]) + '</div></div>').join('');
   h += O.pots.map(p => '<div class="row"><div>' + esc(p[0]) + '<div class="m">' + p[2] + ' ' + t(p[2] === 1 ? 'bill' : 'bills', 'பில்கள்') + ' · ' + t('free', 'மீதம்') + ' ' + inr(p[3]) + '</div></div><div style="font-weight:700">' + inr(p[1]) + '</div></div>').join('');
@@ -842,8 +853,8 @@ function vReports(D) {
     h += '<div class="card"><div class="h">' + T('trend') + ' · ' + T('incomeM') + '</div>' + mBars(M, [1], ['#2E8B57']) + '<div class="legend"><span>' + short(M.reduce((s, r) => s + r[1], 0)) + ' · 12 m</span></div></div>';
     h += '<div class="card"><div class="h">' + T('trend') + ' · ' + T('loansM') + ' / ' + T('redeemM') + '</div>' + mBars(M, [2, 4], ['#1A4A8C', '#C9A84C']) + '<div class="legend"><span><i style="background:#1A4A8C"></i>' + T('loansM') + '</span><span><i style="background:#C9A84C"></i>' + T('redeemM') + '</span></div></div>';
     const hasExp = M.some(r => r[6] != null);
-    h += '<div class="card"><table><thead><tr><th></th><th class="r">' + T('incomeM') + '</th>' + (hasExp ? '<th class="r">' + T('expM') + '</th><th class="r">' + T('profitM') + '</th>' : '') + '<th class="r">' + T('loansM') + '</th><th class="r">' + T('redeemM') + '</th></tr></thead><tbody>'
-      + M.slice().reverse().map(r => '<tr><td>' + r[0].slice(5) + '/' + r[0].slice(2, 4) + '</td><td class="r">' + short(r[1]) + '</td>' + (hasExp ? '<td class="r">' + short(r[6] || 0) + '</td><td class="r ' + (r[1] - (r[6] || 0) < 0 ? 'red' : 'green') + '">' + short(r[1] - (r[6] || 0)) + '</td>' : '') + '<td class="r">' + short(r[2]) + ' <span class="m">(' + r[3] + ')</span></td><td class="r">' + short(r[4]) + ' <span class="m">(' + r[5] + ')</span></td></tr>').join('') + '</tbody></table></div>';
+    h += '<div class="card"><div class="tw"><table class="tmon"><thead><tr><th></th><th class="r">' + T('incomeM') + '</th>' + (hasExp ? '<th class="r">' + T('expM') + '</th><th class="r">' + T('profitM') + '</th>' : '') + '<th class="r">' + T('loansM') + '</th><th class="r">' + T('redeemM') + '</th></tr></thead><tbody>'
+      + M.slice().reverse().map(r => '<tr><td>' + r[0].slice(5) + '/' + r[0].slice(2, 4) + '</td><td class="r">' + short(r[1]) + '</td>' + (hasExp ? '<td class="r">' + short(r[6] || 0) + '</td><td class="r ' + (r[1] - (r[6] || 0) < 0 ? 'red' : 'green') + '">' + short(r[1] - (r[6] || 0)) + '</td>' : '') + '<td class="r">' + short(r[2]) + ' <span class="m">(' + r[3] + ')</span></td><td class="r">' + short(r[4]) + ' <span class="m">(' + r[5] + ')</span></td></tr>').join('') + '</tbody></table></div></div>';
     h += '<div class="card"><div class="h">📄 ' + T('monthRep') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="repm" style="font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--inbg);color:var(--ink)">'
       + M.slice().reverse().map(r => '<option value="' + r[0] + '">' + monthName(r[0]) + '</option>').join('') + '</select><button class="btn" style="margin:0;width:auto;font-size:14px;padding:10px 14px" onclick="openReport(document.getElementById(\'repm\').value)">' + T('makeRep') + '</button></div></div>';
   }
